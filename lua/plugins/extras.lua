@@ -112,6 +112,7 @@ return {
     "tnm-yes-anyidea/keyrics.nvim",
     cmd = "Keyrics",
     dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
+    config = function() require("keyrics") end, -- ce require définit :Keyrics
     keys = { { "<leader>uk", "<cmd>Keyrics<cr>", desc = "Keyrics (frappe)" } },
   },
 
