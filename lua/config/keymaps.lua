@@ -4,7 +4,15 @@ local map = vim.keymap.set
 map("n", "<C-h>", "<C-w>h", { desc = "Fenêtre gauche" })
 map("n", "<C-j>", "<C-w>j", { desc = "Fenêtre bas" })
 map("n", "<C-k>", "<C-w>k", { desc = "Fenêtre haut" })
-map("n", "<C-l>", "<C-w>l", { desc = "Fenêtre droite" })
+map("n", "<C-l>", function()
+  -- nvim 0.13+ : Ctrl+l efface les multi-curseurs ; sinon fenêtre de droite
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  if #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) > 0 then
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  else
+    vim.cmd("wincmd l")
+  end
+end, { desc = "Fenêtre droite / effacer multi-curseurs" })
 map("n", "<C-Up>", "<cmd>resize +2<cr>")
 map("n", "<C-Down>", "<cmd>resize -2<cr>")
 map("n", "<C-Left>", "<cmd>vertical resize -2<cr>")
