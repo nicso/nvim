@@ -104,6 +104,17 @@ return {
   -- entraînement aux motions vim (:VimBeGood)
   { "ThePrimeagen/vim-be-good", cmd = "VimBeGood" },
 
+  -- puzzles de motions notés au nombre de frappes (:Nvimble ; ex-vimdojo)
+  { "navasvarela/nvimble", cmd = { "Nvimble", "VimDojo" }, opts = {} },
+
+  -- test de frappe sur paroles de chansons (:Keyrics) 
+  {
+    "tnm-yes-anyidea/keyrics.nvim",
+    cmd = "Keyrics",
+    dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
+    keys = { { "<leader>uk", "<cmd>Keyrics<cr>", desc = "Keyrics (frappe)" } },
+  },
+
   -- versions npm dans package.json
   {
     "vuki656/package-info.nvim",
