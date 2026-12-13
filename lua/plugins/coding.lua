@@ -23,7 +23,14 @@ return {
       sources = {
         default = { "lsp", "path", "snippets", "buffer", "copilot" },
         providers = {
-          copilot = { name = "copilot", module = "blink-copilot", score_offset = 100, async = true },
+          copilot = {
+            name = "copilot",
+            module = "blink-copilot",
+            score_offset = 100,
+            async = true,
+            max_items = 10,
+            opts = { max_completions = 8, max_attempts = 10, debounce = 150 },
+          },
         },
       },
       cmdline = { completion = { menu = { auto_show = true } } },
