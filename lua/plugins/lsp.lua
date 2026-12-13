@@ -68,7 +68,7 @@ return {
           m("<leader>cr", vim.lsp.buf.rename, "Renommer")
           m("<leader>cd", vim.diagnostic.open_float, "Diagnostic de la ligne")
           m("K", function() vim.lsp.buf.hover() end, "Hover")
-          m("<C-k>", vim.lsp.buf.signature_help, "Signature", "i")
+          m("<C-g>", vim.lsp.buf.signature_help, "Signature", "i")
 
           local client = vim.lsp.get_client_by_id(ev.data.client_id)
           if client and client:supports_method("textDocument/inlayHint") then
