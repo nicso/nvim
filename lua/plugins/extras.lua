@@ -101,6 +101,9 @@ return {
     keys = { { "<leader>up", function() require("precognition").toggle() end, desc = "Toggle precognition" } },
   },
 
+  -- entraînement aux motions vim (:VimBeGood)
+  { "ThePrimeagen/vim-be-good", cmd = "VimBeGood" },
+
   -- versions npm dans package.json
   {
     "vuki656/package-info.nvim",
