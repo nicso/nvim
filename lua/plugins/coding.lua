@@ -16,7 +16,7 @@ return {
       completion = {
         accept = { auto_brackets = { enabled = true } },
         documentation = { auto_show = true, auto_show_delay_ms = 200 },
-        ghost_text = { enabled = true },
+        ghost_text = { enabled = false }, -- remplacé par le texte fantôme de copilot.lua
         menu = { border = "rounded", draw = { treesitter = { "lsp" } } },
       },
       signature = { enabled = true },

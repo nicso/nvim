@@ -122,10 +122,38 @@ return {
     cmd = "Copilot",
     event = "InsertEnter",
     opts = {
-      suggestion = { enabled = false },
+      suggestion = {
+        enabled = true,
+        auto_trigger = true,
+        hide_during_completion = true,
+        debounce = 75,
+        keymap = {
+          accept = "<A-l>",
+          accept_word = "<A-w>",
+          accept_line = "<A-L>",
+          next = "<A-]>",
+          prev = "<A-[>",
+          dismiss = "<C-]>",
+        },
+      },
       panel = { enabled = false },
       filetypes = { markdown = true, help = false },
     },
+    config = function(_, opts)
+      require("copilot").setup(opts)
+      -- cache le texte fantôme quand le menu blink est ouvert
+      local grp = vim.api.nvim_create_augroup("cfg_copilot_blink", { clear = true })
+      vim.api.nvim_create_autocmd("User", {
+        group = grp,
+        pattern = "BlinkCmpMenuOpen",
+        callback = function() vim.b.copilot_suggestion_hidden = true end,
+      })
+      vim.api.nvim_create_autocmd("User", {
+        group = grp,
+        pattern = "BlinkCmpMenuClose",
+        callback = function() vim.b.copilot_suggestion_hidden = false end,
+      })
+    end,
   },
   { "fang2hou/blink-copilot", lazy = true },
 }
