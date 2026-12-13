@@ -46,6 +46,9 @@ jdtls.start_or_attach({
   settings = { java = { signatureHelp = { enabled = true }, contentProvider = { preferred = "fernflower" } } },
 })
 
+jdtls.setup_dap({ hotcodereplace = "auto" })
+pcall(function() require("jdtls.dap").setup_dap_main_class_configs() end)
+
 local function m(k, fn, d) vim.keymap.set("n", k, fn, { buffer = 0, desc = d }) end
 m("<leader>jo", jdtls.organize_imports, "Organiser imports")
 m("<leader>jv", jdtls.extract_variable, "Extraire variable")

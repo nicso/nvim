@@ -47,7 +47,7 @@ return {
       require("mason-tool-installer").setup({
         ensure_installed = {
           "stylua", "prettier", "jdtls", "google-java-format", "ktlint", "gdtoolkit",
-          "java-debug-adapter", "java-test",
+          "java-debug-adapter", "java-test", "js-debug-adapter",
         },
       })
 

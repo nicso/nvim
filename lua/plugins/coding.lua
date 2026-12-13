@@ -3,7 +3,7 @@ return {
     "saghen/blink.cmp",
     version = "1.*",
     event = { "InsertEnter", "CmdlineEnter" },
-    dependencies = { "rafamadriz/friendly-snippets" },
+    dependencies = { "rafamadriz/friendly-snippets", "fang2hou/blink-copilot" },
     opts = {
       keymap = {
         preset = "default",
@@ -20,7 +20,12 @@ return {
         menu = { border = "rounded", draw = { treesitter = { "lsp" } } },
       },
       signature = { enabled = true },
-      sources = { default = { "lsp", "path", "snippets", "buffer" } },
+      sources = {
+        default = { "lsp", "path", "snippets", "buffer", "copilot" },
+        providers = {
+          copilot = { name = "copilot", module = "blink-copilot", score_offset = 100, async = true },
+        },
+      },
       cmdline = { completion = { menu = { auto_show = true } } },
       fuzzy = { implementation = "prefer_rust_with_warning" },
     },

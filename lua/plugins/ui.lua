@@ -7,7 +7,6 @@ return {
     opts = {
       bigfile = { enabled = true },
       quickfile = { enabled = true },
-      input = { enabled = true },
       notifier = { enabled = true, timeout = 3000 },
       statuscolumn = { enabled = true },
       words = { enabled = true },
@@ -16,6 +15,7 @@ return {
       explorer = { enabled = true },
       picker = {
         enabled = true,
+        ui_select = false, -- dressing.nvim s'en charge
         sources = { files = { hidden = true }, explorer = { hidden = true } },
       },
       dashboard = {
