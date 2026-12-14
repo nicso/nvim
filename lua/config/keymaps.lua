@@ -5,6 +5,7 @@ local map = vim.keymap.set
 -- Ctrl+i distinct de Tab : nécessite un terminal avec CSI u / kitty (WezTerm: enable_kitty_keyboard)
 map("n", "<C-r>", "<C-w>h", { desc = "Fenêtre gauche" })
 map("n", "<C-i>", "<C-w>l", { desc = "Fenêtre droite" })
+map("n", "<F13>", "<C-w>l", { desc = "Fenêtre droite (Ctrl+i via WezTerm)" })
 map("n", "<C-j>", "<C-w>j", { desc = "Fenêtre bas" })
 map("n", "<C-k>", "<C-w>k", { desc = "Fenêtre haut" })
 map("n", "U", "<C-r>", { desc = "Refaire (redo)" }) -- Ctrl+r est pris par la navigation
