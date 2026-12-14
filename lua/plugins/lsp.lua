@@ -41,7 +41,8 @@ return {
           "emmet_language_server", "kotlin_language_server",
         },
         -- jdtls est géré par nvim-jdtls (ftplugin/java.lua)
-        automatic_enable = { exclude = { "jdtls" } },
+        -- ts_ls/tsc : résidus Mason, on utilise vtsls pour Typescript
+        automatic_enable = { exclude = { "jdtls", "ts_ls" "tsc" } }
       })
 
       require("mason-tool-installer").setup({
