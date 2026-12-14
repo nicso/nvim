@@ -6,6 +6,10 @@ map("n", "<C-Left>", "<C-w>h", { desc = "Fenêtre gauche" })
 map("n", "<C-Right>", "<C-w>l", { desc = "Fenêtre droite" })
 map("n", "<C-Up>", "<C-w>k", { desc = "Fenêtre haut" })
 map("n", "<C-Down>", "<C-w>j", { desc = "Fenêtre bas" })
+-- même navigation depuis le mode terminal (le shell ne reçoit plus Ctrl+flèches)
+for key, dir in pairs({ Left = "h", Right = "l", Up = "k", Down = "j" }) do
+  map("t", "<C-" .. key .. ">", "<cmd>wincmd " .. dir .. "<cr>", { desc = "Fenêtre (terminal)" })
+end
 map("n", "<S-Up>", "<cmd>resize +2<cr>", { desc = "Agrandir en hauteur" })
 map("n", "<S-Down>", "<cmd>resize -2<cr>", { desc = "Réduire en hauteur" })
 map("n", "<S-Left>", "<cmd>vertical resize -2<cr>", { desc = "Réduire en largeur" })
