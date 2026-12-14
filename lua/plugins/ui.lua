@@ -16,7 +16,11 @@ return {
       picker = {
         enabled = true,
         ui_select = false, -- dressing.nvim s'en charge
-        sources = { files = { hidden = true }, explorer = { hidden = true } },
+        sources = { files = { hidden = true }, explorer = {
+            hidden = true,
+            win = { list = { keys = { ["<Right>"] = "confirm" } } },
+          },
+        },
       },
       dashboard = {
         enabled = true,
