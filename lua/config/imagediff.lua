@@ -88,11 +88,10 @@ function M.build(root, item)
   return out, changed, { before = { w1, h1 }, after = { w2, h2 } }
 end
 
+-- visionneuse du système (Aperçu sur Mac, Photos sur Windows) : aucun protocole terminal requis
 local function show(file)
-  local viewer = require("config.imageview")
-  if viewer.enabled then return viewer.show(file) end
-  vim.cmd.tabedit(vim.fn.fnameescape(file))
-  vim.keymap.set("n", "q", "<cmd>tabclose<cr>", { buffer = true, desc = "Fermer le diff" })
+  local _, err = vim.ui.open(vim.fs.normalize(file))
+  if err then error(err, 0) end
 end
 
 function M.open(root, item)
