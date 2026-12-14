@@ -89,6 +89,8 @@ function M.build(root, item)
 end
 
 local function show(file)
+  local viewer = require("config.imageview")
+  if viewer.enabled then return viewer.show(file) end
   vim.cmd.tabedit(vim.fn.fnameescape(file))
   vim.keymap.set("n", "q", "<cmd>tabclose<cr>", { buffer = true, desc = "Fermer le diff" })
 end
@@ -107,7 +109,7 @@ function M.open(root, item)
     end
     local out, changed, s = M.build(root, item)
     show(out)
-    notify(("avant %dx%d | après %dx%d | diff : %d pixels changés  (q : fermer)"):format(
+    notify(("avant %dx%d | après %dx%d | diff : %d pixels changés  "):format(
       s.before[1], s.before[2], s.after[1], s.after[2], changed))
   end)
   if not ok then notify(tostring(err), vim.log.levels.ERROR) end

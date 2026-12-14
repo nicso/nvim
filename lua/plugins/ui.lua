@@ -13,8 +13,8 @@ return {
       scope = { enabled = true },
       indent = { enabled = true, animate = { enabled = false } },
       explorer = { enabled = true },
-      -- images (protocole kitty : WezTerm) ; ImageMagick requis hors PNG
-      image = { enabled = true },
+      -- images (protocole kitty) ; sous Windows voir lua/config/imageview.lua
+      image = { enabled = vim.fn.has("win32") == 0 },
       picker = {
         enabled = true,
         ui_select = false, -- dressing.nvim s'en charge
