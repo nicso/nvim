@@ -17,7 +17,12 @@ o.laststatus = 3
 o.cmdheight = 1
 o.pumheight = 12
 o.winborder = "rounded"
-o.fillchars = { eob = " ", fold = " ", foldopen = "v", foldclose = ">" }
+o.fillchars = {
+  eob = " ", fold = " ", foldopen = "v", foldclose = ">",
+  -- séparateurs de fenêtres épais
+  horiz = "━", horizup = "┻", horizdown = "┳",
+  vert = "┃", vertleft = "┫", vertright = "┣", verthoriz = "╋",
+}
 o.list = true
 o.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 

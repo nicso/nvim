@@ -83,3 +83,12 @@ au("FileType", {
     vim.bo.softtabstop = 4
   end,
 })
+
+-- Séparateurs de fenêtres bien visibles, quel que soit le thème
+au("ColorScheme", {
+  group = group("winsep"),
+  callback = function()
+    local accent = vim.api.nvim_get_hl(0, { name = "Function", link = false }).fg
+    vim.api.nvim_set_hl(0, "WinSeparator", { fg = accent, bold = true })
+  end,
+})
