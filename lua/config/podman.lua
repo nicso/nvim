@@ -8,6 +8,24 @@ local function engine()
   if vim.fn.executable("docker") == 1 then return "docker" end
 end
 
+-- historique des containers ouverts, le plus récent en premier (persistant)
+M.history_file = vim.fn.stdpath("data") .. "/containers_mru.json"
+
+local function read_history()
+  local f = io.open(M.history_file, "r")
+  if not f then return {} end
+  local ok, list = pcall(vim.json.decode, f:read("*a"))
+  f:close()
+  return (ok and type(list) == "table") and list or {}
+end
+
+local function remember(name)
+  local list = vim.tbl_filter(function(n) return n ~= name end, read_history())
+  table.insert(list, 1, name)
+  local f = io.open(M.history_file, "w")
+  if f then f:write(vim.json.encode(vim.list_slice(list, 1, 50))); f:close() end
+end
+
 -- podman renvoie un tableau JSON (Names = liste), docker un objet JSON par ligne (Names = texte)
 function M.parse(out)
   local ok, data = pcall(vim.json.decode, out)
@@ -33,7 +51,12 @@ function M.parse(out)
       }
     end
   end
+  -- derniers ouverts d'abord ; jamais ouverts : ceux qui tournent, puis alphabétique
+  local rank = {}
+  for i, name in ipairs(read_history()) do rank[name] = i end
   table.sort(items, function(a, b)
+    local ra, rb = rank[a.name] or math.huge, rank[b.name] or math.huge
+    if ra ~= rb then return ra < rb end
     if (a.state == "running") ~= (b.state == "running") then return a.state == "running" end
     return a.name < b.name
   end)
@@ -45,6 +68,7 @@ local function err(msg)
 end
 
 local function open_shell(bin, name)
+  remember(name)
   Snacks.terminal({ bin, "exec", "-it", name, "sh", "-c", "command -v bash >/dev/null && exec bash || exec sh" })
 end
 
