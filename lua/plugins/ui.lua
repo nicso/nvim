@@ -19,6 +19,8 @@ return {
         sources = { files = { hidden = true }, explorer = {
             hidden = true,
             win = { list = { keys = { ["<Right>"] = "confirm" } } },
+            -- champ de recherche masqué ; il réapparaît avec i ou /
+            layout = { auto_hide = { "input" } },
           },
         },
       },
