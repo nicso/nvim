@@ -81,3 +81,8 @@ vim.diagnostic.config({
     },
   },
 })
+
+-- WezTerm : snacks.image n'arrive pas toujours à le détecter (ConPTY), on le lui indique
+if vim.env.WEZTERM_PANE and not vim.env.SNACKS_WEZTERM then
+  vim.env.SNACKS_WEZTERM = "1"
+end
