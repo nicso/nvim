@@ -58,3 +58,6 @@ map("n", "<leader>uC", function()
 end, { desc = "Choisir le thème" })
 map("n", "<leader>uw", "<cmd>set wrap!<cr>", { desc = "Toggle wrap" })
 map("n", "<leader>ur", "<cmd>nohlsearch|diffupdate|normal! <C-L><cr>", { desc = "Redessiner" })
+
+-- containers podman/docker
+map("n", "<leader>p", function() require("config.podman").pick() end, { desc = "Containers" })
