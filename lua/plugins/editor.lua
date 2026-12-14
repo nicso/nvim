@@ -58,8 +58,7 @@ return {
       require("mini.ai").setup({ n_lines = 500 })
       require("mini.surround").setup()
       require("mini.pairs").setup()
-      -- undo = off : sinon mini remappe u / U / Ctrl+r (Ctrl+r sert à la navigation de fenêtres)
-      require("mini.bracketed").setup({ undo = { suffix = "" } })
+      require("mini.bracketed").setup()
       require("mini.move").setup()
       require("mini.splitjoin").setup()
     end,
