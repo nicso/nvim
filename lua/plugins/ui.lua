@@ -64,9 +64,7 @@ return {
       { "<leader>gl", function() Snacks.picker.git_log() end, desc = "Log git" },
       { "<leader>gg", function() Snacks.lazygit() end, desc = "Lazygit" },
       { "<leader>un", function() Snacks.notifier.show_history() end, desc = "Historique notifs" },
-      { "<C-Space>", function() Snacks.terminal() end, desc = "Terminal", mode = { "n", "t" } },
-      -- certains terminaux envoient NUL pour Ctrl+Espace
-      { "<C-@>", function() Snacks.terminal() end, desc = "Terminal", mode = { "n", "t" } },
+      { "<C-j>", function() Snacks.terminal() end, desc = "Terminal", mode = { "n", "t" } },
       { "]]", function() Snacks.words.jump(vim.v.count1) end, desc = "Référence suivante" },
       { "[[", function() Snacks.words.jump(-vim.v.count1) end, desc = "Référence précédente" },
     },
