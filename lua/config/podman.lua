@@ -81,6 +81,77 @@ local function enter(bin, item)
   end))
 end
 
+-- Montée de version : rejoue la commande `create` d'origine (gardée par podman) avec un autre tag
+function M.split_image(ref)
+  local repo, tag = ref:match("^(.*):([^:/]+)$")
+  return repo or ref, tag or "latest"
+end
+
+-- renvoie les arguments de la nouvelle commande, ou nil si elle ne peut pas être rejouée
+function M.recreate_cmd(bin, create_cmd, image, new_image)
+  local args, verb, replaced = { bin }, false, false
+  for i = 2, #create_cmd do
+    local a = create_cmd[i]
+    if not verb and (a == "create" or a == "run") then
+      verb, a = true, "create"
+    elseif verb and not replaced and (a == image or vim.endswith(image, "/" .. a)) then
+      replaced, a = true, new_image
+    end
+    -- options de `run` que `create` refuse (seulement avant l'image)
+    if replaced or (a ~= "-d" and a ~= "--detach") then args[#args + 1] = a end
+  end
+  return (verb and replaced) and args or nil
+end
+
+local function run(cmd, on_ok, on_fail)
+  vim.system(cmd, { text = true }, vim.schedule_wrap(function(r)
+    if r.code == 0 then return on_ok(r.stdout or "") end
+    err(table.concat(cmd, " ", 1, math.min(#cmd, 3)) .. "\n" .. (r.stderr or ""))
+    if on_fail then on_fail() end
+  end))
+end
+
+local function info(msg)
+  vim.notify(msg, vim.log.levels.INFO, { title = "containers" })
+end
+
+local function upgrade(bin, item)
+  run({ bin, "inspect", item.name }, function(out)
+    local data = vim.json.decode(out)[1]
+    local create_cmd = data.Config and data.Config.CreateCommand
+    local image = data.ImageName or (data.Config and data.Config.Image)
+    if not create_cmd or not image then
+      return err("Commande de création inconnue (fonction réservée aux containers créés avec podman)")
+    end
+    local repo, tag = M.split_image(image)
+    vim.ui.input({ prompt = "Nouvelle version de " .. item.name .. " : ", default = tag }, function(new)
+      new = new and vim.trim(new)
+      if not new or new == "" or new == tag then return end
+      local new_image = repo .. ":" .. new
+      local args = M.recreate_cmd(bin, create_cmd, image, new_image)
+      if not args then return err("Impossible de rejouer : " .. table.concat(create_cmd, " ")) end
+      local question = ("Recréer %s : %s -> %s ?\nCe qui n'est pas dans un volume monté sera perdu."):format(item.name, tag, new)
+      if vim.fn.confirm(question, "&Oui\n&Non", 2) ~= 1 then return end
+
+      -- ordre sûr : télécharger, mettre l'ancien de côté, créer, puis seulement supprimer
+      local old = item.name .. "-old"
+      info("Téléchargement de " .. new_image .. "…")
+      run({ bin, "pull", new_image }, function()
+        local function swap()
+          run({ bin, "rename", item.name, old }, function()
+            run(args, function()
+              run({ bin, "rm", old }, function() info(item.name .. " recréé en " .. new) end)
+            end, function()
+              run({ bin, "rename", old, item.name }, function() info("Ancien container restauré") end)
+            end)
+          end)
+        end
+        if item.state == "running" then run({ bin, "stop", item.name }, swap) else swap() end
+      end)
+    end)
+  end)
+end
+
 function M.pick()
   local bin = engine()
   if not bin then return err("Ni podman ni docker dans le PATH") end
@@ -90,7 +161,7 @@ function M.pick()
     local items = M.parse(r.stdout)
     if #items == 0 then return vim.notify("Aucun container", vim.log.levels.INFO, { title = "containers" }) end
     Snacks.picker({
-      title = "Containers (" .. bin .. ")",
+      title = "Containers (" .. bin .. ")  Ctrl+u : changer de version",
       items = items,
       layout = { preset = "select" },
       format = function(item)
@@ -106,6 +177,16 @@ function M.pick()
         picker:close()
         if item then vim.schedule(function() enter(bin, item) end) end
       end,
+      actions = {
+        upgrade = function(picker, item)
+          picker:close()
+          if item then vim.schedule(function() upgrade(bin, item) end) end
+        end,
+      },
+      win = {
+        input = { keys = { ["<C-u>"] = { "upgrade", mode = { "i", "n" } } } },
+        list = { keys = { ["<C-u>"] = "upgrade" } },
+      },
     })
   end))
 end
