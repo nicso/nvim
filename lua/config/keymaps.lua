@@ -61,3 +61,7 @@ map("n", "<leader>ur", "<cmd>nohlsearch|diffupdate|normal! <C-L><cr>", { desc = 
 
 -- containers podman/docker
 map("n", "<leader>p", function() require("config.podman").pick() end, { desc = "Containers" })
+
+-- diff d images modifiées (<leader>gi, :ImageDiff)
+require("config.imagediff")
+map("n", "<leader>gi", function() require("config.imagediff").pick() end, { desc = "Diff d image" })
