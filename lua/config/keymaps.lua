@@ -1,18 +1,13 @@
 local map = vim.keymap.set
 
 -- fenêtres
-map("n", "<C-h>", "<C-w>h", { desc = "Fenêtre gauche" })
+-- Navigation entre fenêtres (clavier ergo-l + layer fléchées : Ctrl+r = gauche, Ctrl+i = droite)
+-- Ctrl+i distinct de Tab : nécessite un terminal avec CSI u / kitty (WezTerm: enable_kitty_keyboard)
+map("n", "<C-r>", "<C-w>h", { desc = "Fenêtre gauche" })
+map("n", "<C-i>", "<C-w>l", { desc = "Fenêtre droite" })
 map("n", "<C-j>", "<C-w>j", { desc = "Fenêtre bas" })
 map("n", "<C-k>", "<C-w>k", { desc = "Fenêtre haut" })
-map("n", "<C-l>", function()
-  -- nvim 0.13+ : Ctrl+l efface les multi-curseurs ; sinon fenêtre de droite
-  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
-  if #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) > 0 then
-    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
-  else
-    vim.cmd("wincmd l")
-  end
-end, { desc = "Fenêtre droite / effacer multi-curseurs" })
+map("n", "U", "<C-r>", { desc = "Refaire (redo)" }) -- Ctrl+r est pris par la navigation
 map("n", "<C-Up>", "<cmd>resize +2<cr>")
 map("n", "<C-Down>", "<cmd>resize -2<cr>")
 map("n", "<C-Left>", "<cmd>vertical resize -2<cr>")
