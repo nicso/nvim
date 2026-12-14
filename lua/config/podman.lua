@@ -161,9 +161,12 @@ function M.pick()
     local items = M.parse(r.stdout)
     if #items == 0 then return vim.notify("Aucun container", vim.log.levels.INFO, { title = "containers" }) end
     Snacks.picker({
-      title = "Containers (" .. bin .. ")  Ctrl+u : changer de version",
+      title = "Containers (" .. bin .. ")",
       items = items,
-      layout = { preset = "select" },
+      layout = {
+        preset = "select",
+        layout = { footer = " Entrée : terminal  ·  Ctrl+u : changer de version  ·  Esc Esc : fermer ", footer_pos = "center" },
+      },
       format = function(item)
         local running = item.state == "running"
         return {
