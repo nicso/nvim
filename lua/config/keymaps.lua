@@ -1,13 +1,13 @@
 local map = vim.keymap.set
 
 -- fenêtres
--- Navigation entre fenêtres (clavier ergo-l + layer fléchées : Ctrl+r = gauche, Ctrl+i = droite)
+-- Navigation entre fenêtres (ergo-l + layer fléchées) : Ctrl+r gauche, Ctrl+i droite, Ctrl+d haut, Ctrl+t bas
 -- Ctrl+i distinct de Tab : nécessite un terminal avec CSI u / kitty (WezTerm: enable_kitty_keyboard)
 map("n", "<C-r>", "<C-w>h", { desc = "Fenêtre gauche" })
 map("n", "<C-i>", "<C-w>l", { desc = "Fenêtre droite" })
 map("n", "<F13>", "<C-w>l", { desc = "Fenêtre droite (Ctrl+i via WezTerm)" })
-map("n", "<C-j>", "<C-w>j", { desc = "Fenêtre bas" })
-map("n", "<C-k>", "<C-w>k", { desc = "Fenêtre haut" })
+map("n", "<C-d>", "<C-w>k", { desc = "Fenêtre haut" })
+map("n", "<C-t>", "<C-w>j", { desc = "Fenêtre bas" })
 map("n", "U", "<C-r>", { desc = "Refaire (redo)" }) -- Ctrl+r est pris par la navigation
 map("n", "<C-Up>", "<cmd>resize +2<cr>")
 map("n", "<C-Down>", "<cmd>resize -2<cr>")
@@ -27,7 +27,9 @@ map({ "n", "i", "v" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Sauvegarder" })
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Effacer surbrillance" })
 map("n", "n", "nzzzv")
 map("n", "N", "Nzzzv")
-map("n", "<C-d>", "<C-d>zz")
+-- Ctrl+d pris par la navigation : demi-pages sur PageDown/PageUp (et Ctrl+u)
+map("n", "<PageDown>", "<C-d>zz")
+map("n", "<PageUp>", "<C-u>zz")
 map("n", "<C-u>", "<C-u>zz")
 map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { expr = true })
 map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { expr = true })
