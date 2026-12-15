@@ -82,7 +82,7 @@ return {
       { "<leader>cR", function() Snacks.rename.rename_file() end, desc = "Renommer le fichier (met à jour les imports)" },
       { "<leader>un", function() Snacks.notifier.show_history() end, desc = "Historique notifs" },
       { "<C-j>", function() Snacks.terminal() end, desc = "Terminal", mode = { "n", "t" } },
-      { "<leader>tF", function() Snacks.terminal(nil, { win = { style = "float" } }) end, desc = "Terminal flottant" },
+      { "<leader>T", function() Snacks.terminal(nil, { win = { style = "float" } }) end, desc = "Terminal flottant" },
       { "]]", function() Snacks.words.jump(vim.v.count1) end, desc = "Référence suivante" },
       { "[[", function() Snacks.words.jump(-vim.v.count1) end, desc = "Référence précédente" },
     },
