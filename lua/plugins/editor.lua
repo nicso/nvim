@@ -130,6 +130,15 @@ return {
   {
     "stevearc/oil.nvim",
     cmd = "Oil",
+    init = function()
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "OilActionsPost",
+        callback = function(event)
+          local a = event.data.actions[1]
+          if a and a.type == "move" then Snacks.rename.on_rename_file(a.src_url, a.dest_url) end
+        end,
+      })
+    end,
     opts = { view_options = { show_hidden = true }, keymaps = { ["q"] = "actions.close" } },
     keys = { { "-", "<cmd>Oil<cr>", desc = "Dossier parent (oil)" } },
   },

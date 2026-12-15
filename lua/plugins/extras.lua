@@ -104,6 +104,35 @@ return {
   -- puzzles de motions notés au nombre de frappes (:Nvimble ; ex-vimdojo)
   { "navasvarela/nvimble", cmd = { "Nvimble", "VimDojo" }, opts = {} },
 
+  -- détecte l'indentation de chaque fichier (équipes en 2 ou 4 espaces, tabs)
+  { "NMAC427/guess-indent.nvim", event = { "BufReadPost", "BufNewFile" }, opts = {} },
+
+  -- Claude Code (et autres CLI d'IA) dans un panneau nvim, avec le contexte du fichier.
+  -- Next Edit Suggestions désactivées : copilot.lua s'en charge déjà.
+  {
+    "folke/sidekick.nvim",
+    opts = {
+      nes = { enabled = false },
+      cli = {
+        win = {
+          keys = { -- la navigation entre fenêtres reste sur Ctrl+flèches
+            nav_left = false, nav_down = false, nav_up = false, nav_right = false,
+          },
+        },
+      },
+    },
+    keys = {
+      { "<leader>ac", function() require("sidekick.cli").toggle({ name = "claude", focus = true }) end, desc = "Claude Code" },
+      { "<leader>aa", function() require("sidekick.cli").toggle() end, desc = "Assistant IA (dernier utilisé)" },
+      { "<leader>as", function() require("sidekick.cli").select() end, desc = "Choisir l'assistant" },
+      { "<leader>ad", function() require("sidekick.cli").close() end, desc = "Détacher la session" },
+      { "<leader>at", function() require("sidekick.cli").send({ msg = "{this}" }) end, mode = { "n", "x" }, desc = "Envoyer ceci (position / sélection)" },
+      { "<leader>af", function() require("sidekick.cli").send({ msg = "{file}" }) end, desc = "Envoyer le fichier" },
+      { "<leader>av", function() require("sidekick.cli").send({ msg = "{selection}" }) end, mode = "x", desc = "Envoyer la sélection" },
+      { "<leader>ap", function() require("sidekick.cli").prompt() end, mode = { "n", "x" }, desc = "Prompts prêts à l'emploi" },
+    },
+  },
+
   -- versions npm dans package.json
   {
     "vuki656/package-info.nvim",
