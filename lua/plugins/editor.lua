@@ -1,31 +1,48 @@
 return {
   {
+    -- branche `main` : réécriture complète (nvim >= 0.12, tree-sitter-cli >= 0.26.1 hors npm)
+    -- pas de chargement paresseux ; coloration/indentation activées par le FileType ci-dessous
     "nvim-treesitter/nvim-treesitter",
-    branch = "master",
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
-    event = { "BufReadPost", "BufNewFile" },
-    cmd = { "TSUpdate", "TSInstall" },
-    main = "nvim-treesitter.configs",
-    opts = {
-      auto_install = true,
-      highlight = { enable = true },
-      indent = { enable = true },
-      ensure_installed = {
+    config = function()
+      local ts = require("nvim-treesitter")
+      ts.setup({})
+
+      ts.install({
         "lua", "vim", "vimdoc", "query", "regex", "bash", "diff", "markdown", "markdown_inline",
-        "html", "css", "scss", "javascript", "typescript", "tsx", "json", "jsonc", "yaml", "toml",
+        "html", "css", "scss", "javascript", "typescript", "tsx", "json", "yaml", "toml",
         "java", "kotlin", "xml", "properties", "groovy",
         "gdscript", "godot_resource", "gdshader",
         "gitcommit", "git_config", "gitignore",
-      },
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "<leader>v",
-          node_incremental = "<leader>v",
-          node_decremental = "<bs>",
-        },
-      },
-    },
+      })
+
+      local function start(buf, lang)
+        if not vim.api.nvim_buf_is_valid(buf) then return end
+        if not pcall(vim.treesitter.start, buf, lang) then return end
+        if vim.treesitter.query.get(lang, "indents") then
+          vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+      end
+
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("cfg_treesitter", { clear = true }),
+        callback = function(ev)
+          local lang = vim.treesitter.language.get_lang(ev.match) or ev.match
+          local ok, loaded = pcall(vim.treesitter.language.add, lang)
+          if ok and loaded then
+            return start(ev.buf, lang)
+          end
+          -- parser absent : l'installer (si connu) puis démarrer, remplace auto_install
+          if vim.tbl_contains(ts.get_available(), lang) then
+            ts.install({ lang }):await(function()
+              vim.schedule(function() start(ev.buf, lang) end)
+            end)
+          end
+        end,
+      })
+    end,
   },
   {
     "nvim-treesitter/nvim-treesitter-context",

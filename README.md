@@ -31,7 +31,7 @@ Leader = `Espace`. Attendre après une touche : which-key affiche la suite. `<le
 | `<leader>qs` | restaurer la session |
 | `<leader>sr` | chercher / remplacer dans le projet |
 | `s` / `S` | flash : sauter à l'écran / nœud treesitter |
-| `<leader>v` | sélection treesitter (répéter pour élargir) |
+| `an` / `in` (mode visuel) | sélection treesitter : élargir / réduire (natif nvim 0.12+) |
 | `<leader>un` | historique des notifications |
 | `Ctrl+l` | efface les multi-curseurs (nvim 0.13) |
 
