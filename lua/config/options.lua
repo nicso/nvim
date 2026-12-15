@@ -10,6 +10,7 @@ o.scrolloff = 8
 o.sidescrolloff = 8
 o.wrap = false
 o.linebreak = true
+o.breakindent = true
 o.splitright = true
 o.splitbelow = true
 o.splitkeep = "screen"
@@ -44,6 +45,17 @@ o.completeopt = { "menu", "menuone", "noselect" }
 o.ignorecase = true
 o.smartcase = true
 o.hlsearch = true
+o.grepprg = "rg --vimgrep --smart-case"
+o.grepformat = "%f:%l:%c:%m"
+
+-- moins de messages « Press ENTER » et pas d'écran d'intro (le dashboard le remplace)
+o.shortmess:append({ W = true, I = true, c = true, C = true })
+
+-- diffs plus lisibles
+o.diffopt:append({ "linematch:60", "algorithm:patience" })
+
+-- ce que persistence.nvim sauvegarde
+o.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
 
 -- fichiers
 o.undofile = true

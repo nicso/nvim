@@ -7,6 +7,7 @@ return {
       "mason-org/mason-lspconfig.nvim",
       "WhoIsSethDaniel/mason-tool-installer.nvim",
       "saghen/blink.cmp",
+      "b0o/SchemaStore.nvim",
     },
     config = function()
       -- capacités (completion) pour tous les serveurs
@@ -32,13 +33,26 @@ return {
         },
       })
 
+      -- schémas JSON/YAML (package.json, tsconfig, workflows GitHub, compose…)
+      vim.lsp.config("jsonls", {
+        settings = { json = { schemas = require("schemastore").json.schemas(), validate = { enable = true } } },
+      })
+      vim.lsp.config("yamlls", {
+        settings = {
+          yaml = {
+            schemaStore = { enable = false, url = "" }, -- remplacé par SchemaStore.nvim
+            schemas = require("schemastore").yaml.schemas(),
+          },
+        },
+      })
+
       -- Godot : serveur intégré à l'éditeur Godot (TCP 6005), éditeur ouvert requis
       vim.lsp.enable("gdscript")
 
       require("mason-lspconfig").setup({
         ensure_installed = {
           "lua_ls", "vtsls", "html", "cssls", "eslint", "tailwindcss", "jsonls",
-          "emmet_language_server", "kotlin_language_server",
+          "emmet_language_server", "kotlin_language_server", "yamlls",
         },
         -- jdtls est géré par nvim-jdtls (ftplugin/java.lua)
         -- ts_ls/tsc : résidus Mason, on utilise vtsls pour Typescript
@@ -80,6 +94,19 @@ return {
         end,
       })
     end,
+  },
+
+  -- types et complétion de l'API vim.* pour lua_ls
+  {
+    "folke/lazydev.nvim",
+    ft = "lua",
+    opts = {
+      library = {
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+        { path = "snacks.nvim", words = { "Snacks" } },
+        { path = "lazy.nvim", words = { "LazyVim", "lazy" } },
+      },
+    },
   },
 
   -- Java (jdtls) : démarré depuis ftplugin/java.lua

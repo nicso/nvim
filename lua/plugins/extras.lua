@@ -59,9 +59,6 @@ return {
     opts = { render = "virtual", virtual_symbol = "■", enable_tailwind = true },
   },
 
-  -- vim.ui.input/select
-  { "stevearc/dressing.nvim", event = "VeryLazy", opts = {} },
-
   -- cmdline / messages / popups
   {
     "folke/noice.nvim",

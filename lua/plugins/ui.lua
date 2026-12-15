@@ -7,6 +7,7 @@ return {
     opts = {
       bigfile = { enabled = true },
       quickfile = { enabled = true },
+      input = { enabled = true },
       notifier = { enabled = true, timeout = 3000 },
       statuscolumn = { enabled = true },
       words = { enabled = true },
@@ -17,7 +18,6 @@ return {
       image = { enabled = vim.fn.has("win32") == 0 },
       picker = {
         enabled = true,
-        ui_select = false, -- dressing.nvim s'en charge
         sources = { files = { hidden = true }, explorer = {
             hidden = true,
             win = { list = { keys = { ["<Right>"] = "confirm" } } },

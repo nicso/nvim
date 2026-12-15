@@ -92,3 +92,20 @@ au("ColorScheme", {
     vim.api.nvim_set_hl(0, "WinSeparator", { fg = accent, bold = true })
   end,
 })
+
+-- pas de continuation automatique des commentaires avec o / O / Entrée (les ftplugin le réactivent)
+au("FileType", {
+  group = group("formatoptions"),
+  callback = function() vim.opt_local.formatoptions:remove({ "c", "r", "o" }) end,
+})
+
+-- texte : retour à la ligne et correction orthographique
+au("FileType", {
+  group = group("text"),
+  pattern = { "markdown", "gitcommit", "text" },
+  callback = function()
+    vim.wo.wrap = true
+    vim.wo.spell = true
+    vim.bo.spelllang = "fr,en"
+  end,
+})
